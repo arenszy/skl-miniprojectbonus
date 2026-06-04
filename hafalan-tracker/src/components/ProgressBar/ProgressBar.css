@@ -1,0 +1,115 @@
+.progress-wrapper {
+  width: 100%;
+}
+
+.progress-wrapper--sm .progress-track {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.progress-wrapper--md .progress-track {
+  height: 14px;
+  border-radius: 7px;
+}
+
+.progress-wrapper--lg .progress-track {
+  height: 20px;
+  border-radius: 10px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.progress-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.progress-percent {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--primary-600);
+}
+
+.progress-track {
+  background: var(--border-color);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.progress-fill--start {
+  background: linear-gradient(90deg, #6ee7b7, #34d399);
+}
+
+.progress-fill--fair {
+  background: linear-gradient(90deg, #34d399, #10b981);
+}
+
+.progress-fill--good {
+  background: linear-gradient(90deg, #10b981, #059669);
+}
+
+.progress-fill--excellent {
+  background: linear-gradient(90deg, #059669, #047857);
+}
+
+.progress-fill-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.progress-milestones {
+  position: relative;
+  height: 8px;
+  margin-top: 4px;
+}
+
+.milestone {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  background: var(--border-color);
+  transform: translateX(-50%);
+  border-radius: 1px;
+  transition: background 0.3s ease;
+}
+
+.milestone--reached {
+  background: var(--primary-400);
+}
